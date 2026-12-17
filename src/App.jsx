@@ -1,9 +1,33 @@
+import { Routes, Route } from 'react-router';
+import Layout from './components/Layout.jsx';
+import HomePage from './pages/HomePage.jsx';
+import LogsPage from './pages/LogsPage.jsx';
+import LogDetailPage from './pages/LogDetailPage.jsx';
+import LogNewPage from './pages/LogNewPage.jsx';
+import LogEditPage from './pages/LogEditPage.jsx';
+import LoginPage from './pages/LoginPage.jsx';
+import SignupPage from './pages/SignupPage.jsx';
+import ProfilePage from './pages/ProfilePage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
+
+// 주소(path)와 페이지(element)를 짝지어 놓은 "지도"
 function App() {
   return (
-    <div>
-      <h1>학습 기록</h1>
-      <p>React 프로젝트가 잘 시작되었어요.</p>
-    </div>
+    <Routes>
+      {/* Layout 안에 모든 페이지가 들어간다 (공통 헤더/푸터) */}
+      <Route element={<Layout />}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/logs" element={<LogsPage />} />
+        <Route path="/logs/new" element={<LogNewPage />} />
+        <Route path="/logs/:id" element={<LogDetailPage />} />
+        <Route path="/logs/:id/edit" element={<LogEditPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/signup" element={<SignupPage />} />
+        <Route path="/profile" element={<ProfilePage />} />
+        {/* 위의 어떤 주소와도 맞지 않으면 Not Found */}
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   );
 }
 
