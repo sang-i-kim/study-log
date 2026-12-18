@@ -325,3 +325,99 @@ h3 {
 .demo-box {
   margin-top: var(--space-md);
 }
+
+/* =====================================================
+   5단계: 목록 화면 스타일
+   ===================================================== */
+
+/* 페이지 제목 줄: 제목은 왼쪽, 버튼은 오른쪽 */
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.page-header .page-title {
+  margin: 0;
+}
+
+/* 카드 목록 (Grid) */
+.log-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.log-list > li {
+  display: flex;
+}
+
+.log-card {
+  position: relative; /* 제목 링크가 카드 전체를 덮기 위해 필요 */
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: 1.25rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.log-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+.log-card-title {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.log-card-title a {
+  color: var(--color-text);
+}
+
+/* 보이지 않는 막이 카드 전체를 덮어서, 카드 어디를 눌러도 이동한다 */
+.log-card-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.log-card-excerpt {
+  flex-grow: 1;
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+.log-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.1rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  background-color: rgba(79, 70, 229, 0.1);
+  border-radius: 999px;
+}
+
+.rating {
+  color: #f59e0b;
+  letter-spacing: 2px;
+}
