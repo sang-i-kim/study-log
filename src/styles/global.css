@@ -421,3 +421,56 @@ h3 {
   color: #f59e0b;
   letter-spacing: 2px;
 }
+
+/* =====================================================
+   6단계: 상세 화면 스타일
+   ===================================================== */
+
+.back-link {
+  display: inline-block;
+  margin-bottom: var(--space-md);
+  font-weight: 600;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.log-detail {
+  padding: var(--space-lg);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.log-detail-title {
+  margin: var(--space-sm) 0 var(--space-md);
+  font-size: 1.75rem;
+}
+
+.log-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-lg);
+  margin: 0 0 var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.log-detail-meta dt {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.log-detail-meta dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* 글 안의 줄바꿈(엔터)을 그대로 보여 준다 */
+.log-detail-content {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

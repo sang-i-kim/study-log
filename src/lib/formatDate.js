@@ -16,3 +16,23 @@ export function formatDate(dateString) {
     day: 'numeric',
   });
 }
+
+// '2026-12-17T09:30:00+00:00' → '2026년 12월 17일 오후 6:30' (내 시간대로 바꿔서 보여 준다)
+export function formatDateTime(isoString) {
+  if (!isoString) {
+    return '';
+  }
+
+  const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) {
+    return isoString;
+  }
+
+  return date.toLocaleString('ko-KR', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+}
