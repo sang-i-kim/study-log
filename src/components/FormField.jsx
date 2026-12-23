@@ -2,16 +2,18 @@
 // props
 //  - label, name : 라벨 글자와 이름 (name은 id로도 쓰여서 라벨과 입력칸이 이어진다)
 //  - value, onChange : 입력값과 바뀔 때 실행할 함수 (controlled input)
+//  - onBlur  : 칸에서 벗어날 때 실행할 함수 (선택)
 //  - error   : 에러 문구. 비어 있으면('') 에러 없음
 //  - as      : 'input'(기본) | 'textarea' | 'select'  → 어떤 입력칸을 그릴지
-//  - type    : input일 때의 종류 ('text', 'date', ...)
+//  - type    : input일 때의 종류 ('text', 'email', 'password', 'date', ...)
 //  - options : select일 때의 선택지 [{ value, label }, ...]
-//  - rows, placeholder, disabled
+//  - rows, placeholder, disabled, autoComplete
 function FormField({
   label,
   name,
   value,
   onChange,
+  onBlur,
   error = '',
   as = 'input',
   type = 'text',
@@ -19,6 +21,7 @@ function FormField({
   rows = 6,
   placeholder = '',
   disabled = false,
+  autoComplete,
 }) {
   const errorId = `${name}-error`;
   const hasError = error !== '';
@@ -28,6 +31,7 @@ function FormField({
     name,
     value,
     onChange,
+    onBlur,
     disabled,
     className: hasError ? 'invalid' : '',
     'aria-invalid': hasError,
@@ -48,7 +52,9 @@ function FormField({
       </select>
     );
   } else {
-    control = <input type={type} placeholder={placeholder} {...commonProps} />;
+    control = (
+      <input type={type} placeholder={placeholder} autoComplete={autoComplete} {...commonProps} />
+    );
   }
 
   return (

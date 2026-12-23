@@ -474,3 +474,75 @@ h3 {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* =====================================================
+   7단계: 로그인 / 회원가입 / 메뉴의 로그인 영역
+   ===================================================== */
+
+/* 작은 버튼 */
+.btn-sm {
+  padding: 0.3rem 0.9rem;
+  font-size: 0.875rem;
+}
+
+/* 메뉴 오른쪽의 "이메일 + 로그아웃" */
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.navbar-email {
+  max-width: 180px;
+  overflow: hidden;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 로그인/회원가입 카드 */
+.auth-card {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.auth-card .page-title {
+  text-align: center;
+}
+
+.auth-form .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.auth-switch {
+  margin: var(--space-md) 0 0;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* 폼 위쪽의 결과 안내 (실패 / 성공) */
+.form-banner {
+  margin: 0 0 var(--space-md);
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.form-banner-error {
+  color: var(--color-error);
+  background-color: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+.form-banner-success {
+  color: var(--color-success);
+  background-color: rgba(22, 163, 74, 0.08);
+  border: 1px solid rgba(22, 163, 74, 0.3);
+}
