@@ -43,3 +43,35 @@ export async function fetchLog(id) {
   }
   return data;
 }
+
+// 학습 기록 만들기 (등록)
+// 성공하면 "만들어진 기록"을 돌려준다 (새 id가 들어 있다)
+// user_id는 보내지 않는다 → 서버가 로그인한 사람의 id를 자동으로 채운다
+export async function createLog(payload) {
+  const { data, error } = await supabase
+    .from('study_logs')
+    .insert(payload)
+    .select(LOG_COLUMNS) // 만들어진 줄을 돌려받는다
+    .single();           // 정확히 1개를 기대한다
+
+  if (error) {
+    throw error;
+  }
+  return data;
+}
+
+// 쓰기(등록/수정/삭제)가 실패했을 때 보여 줄 한국어 문구
+export function getLogErrorMessage(error) {
+  const message = String(error?.message ?? '');
+
+  if (error?.code === '42501') {
+    return '이 작업을 할 권한이 없어요. 로그인 상태와 내가 쓴 글이 맞는지 확인해 주세요.';
+  }
+  if (error?.code === 'PGRST301' || /JWT/i.test(message)) {
+    return '로그인이 만료되었어요. 다시 로그인한 뒤에 시도해 주세요.';
+  }
+  if (error?.code === '23514' || error?.code === '22P02' || error?.code === '23502') {
+    return '입력한 내용을 서버가 받아들이지 못했어요. 내용을 다시 확인해 주세요.';
+  }
+  return '저장하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.';
+}

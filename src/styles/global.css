@@ -586,3 +586,46 @@ h3 {
   font-weight: 600;
   overflow-wrap: anywhere;
 }
+
+/* =====================================================
+   9단계: 학습 기록 폼
+   ===================================================== */
+
+.log-form {
+  max-width: 720px;
+}
+
+/* 분류와 이해도를 나란히 (화면이 좁으면 위아래로) */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 var(--space-md);
+}
+
+@media (min-width: 640px) {
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.char-count {
+  margin: calc(var(--space-sm) * -1) 0 var(--space-md);
+  font-size: 0.85rem;
+  text-align: right;
+  color: var(--color-text-muted);
+}
+
+/* 입력값을 바로 보여 주는 미리보기 */
+.form-preview {
+  margin: var(--space-lg) 0;
+  padding: var(--space-md);
+  background-color: var(--color-bg);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius);
+}
+
+.form-preview-title {
+  margin: 0 0 var(--space-sm);
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
