@@ -546,3 +546,43 @@ h3 {
   background-color: rgba(22, 163, 74, 0.08);
   border: 1px solid rgba(22, 163, 74, 0.3);
 }
+
+/* =====================================================
+   8단계: 안내 상자(참고)와 내 정보 페이지
+   ===================================================== */
+
+.form-banner-info {
+  color: var(--color-primary);
+  background-color: rgba(79, 70, 229, 0.08);
+  border: 1px solid rgba(79, 70, 229, 0.3);
+}
+
+.profile-card {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.profile-list {
+  margin: 0 0 var(--space-md);
+}
+
+.profile-list > div {
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.profile-list dt {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.profile-list dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}

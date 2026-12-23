@@ -11,8 +11,9 @@ function LoginPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
 
-  // 8단계: 로그인이 필요한 페이지에서 쫓겨 왔다면, 로그인 뒤에 원래 가려던 곳으로 보낸다
-  const from = location.state?.from ?? '/logs';
+  // 로그인이 필요한 페이지에서 쫓겨 왔다면 state.from 에 "원래 가려던 주소"가 들어 있다
+  const redirectedFrom = location.state?.from;
+  const from = redirectedFrom ?? '/logs';
 
   // 이미 로그인한 사람이 /login에 들어오면 바로 돌려보낸다
   if (!loading && user) {
@@ -25,7 +26,7 @@ function LoginPage() {
 
     try {
       await signIn(email.trim(), password);
-      navigate(from, { replace: true });
+      navigate(from, { replace: true }); // 로그인 성공 → 원래 가려던 곳으로
     } catch (error) {
       setSubmitError(getAuthErrorMessage(error)); // 실패 → 화면에 이유를 보여 준다
     } finally {
@@ -41,6 +42,7 @@ function LoginPage() {
         onSubmit={handleLogin}
         submitting={submitting}
         submitError={submitError}
+        info={redirectedFrom ? '로그인이 필요한 페이지예요. 로그인하면 원래 가려던 곳으로 이동해요.' : ''}
       />
       <p className="auth-switch">
         아직 계정이 없나요? <Link to="/signup">회원가입</Link>

@@ -39,7 +39,8 @@ function validateAuthForm(values, mode) {
 //  - submitting  : 제출 중인지 (true면 버튼이 돌고 눌리지 않는다)
 //  - submitError : 서버가 거절했을 때 보여 줄 문구
 //  - notice      : 성공 안내 문구 (예: "확인 메일을 보냈어요")
-function AuthForm({ mode, onSubmit, submitting = false, submitError = '', notice = '' }) {
+//  - info        : 참고 안내 문구 (예: "로그인이 필요한 페이지예요")
+function AuthForm({ mode, onSubmit, submitting = false, submitError = '', notice = '', info = '' }) {
   const isSignup = mode === 'signup';
 
   const { values, errors, handleChange, handleBlur, handleSubmit } = useForm({
@@ -49,6 +50,11 @@ function AuthForm({ mode, onSubmit, submitting = false, submitError = '', notice
 
   return (
     <form className="auth-form" onSubmit={handleSubmit(onSubmit)} noValidate>
+      {info && (
+        <p className="form-banner form-banner-info" role="status">
+          {info}
+        </p>
+      )}
       {submitError && (
         <p className="form-banner form-banner-error" role="alert">
           {submitError}
