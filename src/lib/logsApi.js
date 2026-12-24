@@ -60,10 +60,36 @@ export async function createLog(payload) {
   return data;
 }
 
+// 학습 기록 고치기 (수정)
+// 성공하면 "고쳐진 기록"을 돌려준다
+// 고쳐진 줄이 0개면(없는 글이거나, 내 글이 아니라서 서버 규칙이 막았거나) 에러로 알려준다
+export async function updateLog(id, payload) {
+  const { data, error } = await supabase
+    .from('study_logs')
+    .update(payload)
+    .eq('id', id)          // id가 이 번호인 줄만
+    .select(LOG_COLUMNS)   // 고쳐진 줄을 돌려받는다
+    .maybeSingle();        // 0개 또는 1개를 기대한다 (0개면 data가 null)
+
+  if (error) {
+    throw error;
+  }
+  if (data === null) {
+    // 규칙에 막힌 수정은 "에러"가 아니라 "고쳐진 줄이 0개"로 돌아온다
+    const notUpdated = new Error('수정된 기록이 없어요');
+    notUpdated.code = 'NOT_UPDATED';
+    throw notUpdated;
+  }
+  return data;
+}
+
 // 쓰기(등록/수정/삭제)가 실패했을 때 보여 줄 한국어 문구
 export function getLogErrorMessage(error) {
   const message = String(error?.message ?? '');
 
+  if (error?.code === 'NOT_UPDATED') {
+    return '수정하지 못했어요. 이미 지워졌거나, 내가 쓴 글이 아닐 수 있어요.';
+  }
   if (error?.code === '42501') {
     return '이 작업을 할 권한이 없어요. 로그인 상태와 내가 쓴 글이 맞는지 확인해 주세요.';
   }

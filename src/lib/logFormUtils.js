@@ -66,3 +66,15 @@ export function toLogPayload(values) {
     studied_on: values.studied_on,
   };
 }
+
+// 서버에서 받은 기록 → 폼에 채울 입력값 (수정 화면에서 쓴다)
+// 폼의 입력값은 모두 "글자"여야 해서, 숫자인 이해도를 글자로 바꾼다
+export function toFormValues(log) {
+  return {
+    title: log.title,
+    category: log.category,
+    content: log.content,
+    understanding: String(log.understanding),
+    studied_on: log.studied_on ?? getTodayString(),
+  };
+}
